@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Reyz Games</title>
+<meta name="description" content="Game ringkas yang boleh terus dimain dalam browser. Percuma, tak perlu install.">
+<meta name="theme-color" content="#fff1cf">
+<link rel="canonical" href="https://games.reyz.com.my/">
+<meta property="og:title" content="Reyz Games">
+<meta property="og:description" content="Game ringkas yang boleh terus dimain dalam browser.">
+<meta property="og:url" content="https://games.reyz.com.my/">
+<meta property="og:image" content="https://games.reyz.com.my/kancil-kira-buaya/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐊</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#12302f;--paper:#fff1cf;--red:#cf3a30;--head:"Lilita One","Arial Rounded MT Bold",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font:18px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header,main,footer{width:min(1080px,100%);margin-inline:auto;padding-inline:20px}
+header{padding-top:calc(28px + env(safe-area-inset-top))}
+.brand{font:22px/1 var(--head)}
+h1{font:400 clamp(50px,11vw,108px)/.92 var(--head);margin-top:clamp(28px,6vw,56px);text-wrap:balance}
+header p:last-child{margin-top:14px;max-width:34em;text-wrap:balance}
+main{flex:1;padding-block:32px 56px}
+ul{list-style:none;padding:0;display:grid;gap:24px;grid-template-columns:repeat(2,minmax(0,1fr))}
+li:first-child{grid-column:1/-1}
+.game{position:relative;display:block;overflow:hidden;border-radius:24px;background:var(--ink);color:#fff4d9;text-decoration:none}
+.game img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover}
+.info{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 24px 24px}
+li:first-child .game img{aspect-ratio:21/9;object-position:50% 78%}
+h2{font:400 clamp(28px,4.4vw,44px)/1 var(--head)}
+.info p{margin-top:8px}
+.rec{font-family:var(--head);color:#ffd84d}
+.go{flex:none;background:var(--red);font:24px/1 var(--head);padding:16px 30px;border-radius:16px;box-shadow:0 6px 0 #861f19;transition:transform .12s,box-shadow .12s}
+.game:hover .go{transform:translateY(-2px);box-shadow:0 8px 0 #861f19}
+.game:active .go{transform:translateY(4px);box-shadow:0 2px 0 #861f19}
+a:focus-visible{outline:4px solid var(--red);outline-offset:4px}
+footer{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+footer a{color:inherit;text-underline-offset:4px}
+@media(max-width:640px){ul{grid-template-columns:1fr}.info{flex-direction:column;align-items:stretch}.go{text-align:center}li:first-child .game img,.game img{aspect-ratio:4/3;object-position:36% 50%}}
+@media(prefers-reduced-motion:reduce){.go{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <p class="brand">Reyz Games</p>
+  <h1>Nak main apa hari ni?</h1>
+  <p>Terus main dalam browser, di phone atau laptop. Percuma dan tak perlu install.</p>
+</header>
+<main>
+  <ul>
+    <!-- Game baru: salin satu <li>, tukar link, gambar (1200x630), nama dan ayat. data-rekod ialah kunci localStorage game. -->
+    <li><a class="game" href="/kancil-kira-buaya/">
+      <img src="/kancil-kira-buaya/cover.png" width="1200" height="630" alt="Sang Kancil melompat dari belakang seekor buaya ke buaya lain waktu senja">
+      <div class="info"><div><h2>Kancil Kira Buaya</h2><p>Tekan, lepas, lompat. Jangan sampai tercebur.</p><p class="rec" data-rekod="kkb-best" hidden></p></div><span class="go">Main</span></div>
+    </a></li>
+  </ul>
+</main>
+<footer><a href="https://reyz.com.my/">reyz.com.my</a></footer>
+<script>
+function rekod(){
+  for(const el of document.querySelectorAll('[data-rekod]')){
+    let n=0;try{n=Number(localStorage.getItem(el.dataset.rekod))||0}catch(e){}
+    el.hidden=!n;el.textContent='Rekod kau: '+n;
+  }
+}
+addEventListener('pageshow',rekod);
+</script>
+</body>
+</html>
