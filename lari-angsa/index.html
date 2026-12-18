@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lari Angsa</title>
-<meta name="claude:search" content="Lari Angsa is a 3D endless runner game with a Malaysian setting, in the style of Subway Surfers. The player swipes or uses arrow keys to dodge cows, pink minibuses, durians and wedding banners while a goose gives chase through a kampung, an old shophouse town and Kuala Lumpur at night. Collect coins, unlock four runners, and grab teh tarik, magnet and wau kite power-ups. Text is in Malay.">
+<meta name="claude:search" content="Lari Angsa is a 3D endless runner game with a Malaysian setting, in the style of Subway Surfers. The player swipes or uses arrow keys to dodge cows, pink minibuses, durians and wedding banners while a goose gives chase through a kampung, an old shophouse town and Kuala Lumpur at night. Collect coins, unlock four runners, and grab teh tarik, magnet and wau kite power-ups. It has an online weekly and all-time leaderboard with nicknames. Text is in Malay.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@500;700;800&display=swap">
 <style>
 :root{color-scheme:light;--ink:#3b1020;--red:#d3222f;--yel:#ffcf2e;--cream:#fff6dc}
@@ -53,6 +53,17 @@ dl{display:flex;justify-content:center;gap:30px;margin:0 0 22px}
 dt{font-size:14px}dd{margin:0;font-size:21px;font-weight:800}
 .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .alt{background:var(--yel);border-radius:16px;box-shadow:0 5px 0 var(--ink);padding:12px 22px;font-weight:800}
+.card{max-height:100%;overflow:auto;scrollbar-width:thin;scrollbar-color:#b79f6a transparent;touch-action:pan-y}
+input{font:inherit;font-size:17px;color:inherit;min-height:48px;width:100%;padding:8px 14px;border:3px solid var(--ink);border-radius:12px;background:#fff;user-select:text;-webkit-user-select:text}
+input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+form{display:flex;gap:8px}form input{flex:1}form button,.tabs button{background:var(--yel);border-radius:12px;padding:8px 16px;font-weight:800}
+.dock .alt{font-size:17px}
+#sub{margin:0 0 20px}#sub label{display:block;font-weight:800;margin-bottom:8px}.card .note{margin:8px 0 0;font-size:14px}
+#papan{align-items:center;justify-content:center;background:#3b102070;z-index:4}#papan .card{width:min(440px,100%);padding:22px}
+.tabs{display:flex;gap:8px;margin:14px 0}.tabs button{flex:1;background:#eadcb4}.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+ol{list-style:none;margin:0;padding:0;text-align:left}ol li{display:flex;gap:10px;padding:6px 10px;border-radius:9px;font-size:16px}ol li:nth-child(odd){background:#f3e5bd}ol li.me{background:var(--yel);font-weight:800}
+ol b{width:2.6em}ol span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}ol i{font-style:normal;font-variant-numeric:tabular-nums;font-weight:800}
+#mine{margin-top:14px}.link{background:none;text-decoration:underline;text-underline-offset:3px;font-size:14px}
 #load{align-items:center;justify-content:center;text-align:center;font-size:20px;font-weight:800;background:#f6b777}
 @media(max-height:520px){#menu h1{font-size:42px}#menu .top p{margin-top:12px}.hint{display:none}.layer{padding:12px 20px}.card{padding:16px}.big{font-size:40px}dl{margin-bottom:12px}}
 </style>
@@ -69,6 +80,7 @@ dt{font-size:14px}dd{margin:0;font-size:21px;font-weight:800}
       <button id="next" aria-label="Pelari seterusnya"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
     <button id="play" class="go">Lari!</button>
+    <button id="lbmenu" class="alt">Papan skor</button>
     <p class="hint">Leret skrin atau guna kekunci anak panah: kiri, kanan, lompat, gelongsor</p>
   </div>
 </div>
@@ -88,7 +100,14 @@ dt{font-size:14px}dd{margin:0;font-size:21px;font-weight:800}
 
 <div id="over" class="layer" hidden><div class="card"><h2 id="otitle">Kena sondol!</h2><p id="oline"></p><div class="big"><span id="odist"></span> m</div>
 <dl><div><dt>Syiling</dt><dd id="ocoin"></dd></div><div><dt>Rekod</dt><dd id="obest"></dd></div><div><dt>Tabung</dt><dd id="obank"></dd></div></dl>
-<div class="acts"><button id="again" class="go">Lari lagi</button><button id="home" class="alt">Menu</button></div></div></div>
+<div id="sub" hidden><form id="subform"><input id="nama" maxlength="12" autocomplete="nickname" placeholder="Nama samaran" aria-label="Nama untuk papan skor"><button>Hantar</button></form><p id="submsg" class="note" role="status"></p></div>
+<div class="acts"><button id="again" class="go">Lari lagi</button><button id="lbover" class="alt">Papan skor</button><button id="home" class="alt">Menu</button></div></div></div>
+
+<div id="papan" class="layer" role="dialog" aria-modal="true" aria-labelledby="ptitle" hidden><div class="card"><h2 id="ptitle">Papan skor</h2>
+<div class="tabs"><button id="tweek" aria-pressed="true">Minggu ini</button><button id="tall" aria-pressed="false">Sepanjang masa</button></div>
+<ol id="plist"></ol><p id="pmsg" class="note" role="status"></p>
+<div id="mine" hidden><form id="renform"><input id="nama2" maxlength="12" autocomplete="nickname" aria-label="Nama kau"><button>Tukar nama</button></form><button id="forget" class="link">Padam nama dan skor aku</button></div>
+<div class="acts" style="margin-top:14px"><button id="pclose" class="go">Tutup</button></div></div></div>
 
 <div id="load" class="layer">Tengah lepaskan angsa...</div>
 
@@ -104,6 +123,53 @@ let save={best:0,bank:0,own:[0],sel:0,mute:false};
 try{save=Object.assign(save,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(save));if(save.best)localStorage.setItem('lari-angsa-best',save.best)}catch(e){}};
 store();
+
+/* ---------- Papan skor dalam talian. Game tetap jalan kalau API tak dapat dihubungi. ---------- */
+const API=(location.hostname==='localhost'?'http://localhost:8787':'https://api.reyz.com.my')+'/v1/lari-angsa',LK='lari-angsa-lb';
+let lb={id:'',name:'',all:0,week:0,pend:null},data=null,tok=null,tab='week',busy=false,sure=false;
+try{lb=Object.assign(lb,JSON.parse(localStorage.getItem(LK)||'{}'))}catch(e){}
+if(!/^[0-9a-f]{32}$/.test(lb.id))lb.id=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');
+const lbSave=()=>{try{localStorage.setItem(LK,JSON.stringify(lb))}catch(e){}};lbSave();
+const MSG={name_bad:'Guna 2 hingga 12 huruf atau nombor.',name_rude:'Cuba nama yang lebih sopan.',rate:'Terlalu kerap. Cuba lagi seminit lagi.',expired:'Skor ni dah terlalu lama untuk dihantar.',too_fast:'Skor ni tak dapat disahkan.',bad_token:'Skor ni tak dapat disahkan.',blocked:'Nama ni disekat dari papan skor.'};
+const say=e=>MSG[e.code]||'Papan skor tak dapat dihubungi. Cuba lagi nanti.';
+async function call(op,more){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);
+  try{const r=await fetch(API,{method:'POST',headers:{'content-type':'text/plain'},body:JSON.stringify({op,p:lb.id,...more}),signal:c.signal}),j=await r.json();
+    if(!r.ok){const e=new Error(j.error);e.code=j.error;throw e}
+    data=j;tok=j.token;lb.all=j.all.me?j.all.me.score:0;lb.week=j.week.me?j.week.me.score:0;lbSave();board();return j}
+  finally{clearTimeout(t)}}
+const place=m=>m.rank?'tempat ke-'+m.rank:'luar 200 teratas';
+// Skor dihantar hanya bila pecah rekod sendiri, untuk jimatkan had harian.
+function lbEnd(d){
+  if(d>=10&&G.tok&&(d>lb.all||d>lb.week)&&(!lb.pend||d>lb.pend.s)){lb.pend={s:d,t:G.tok};lbSave()}
+  const lost=d>=10&&!G.tok;$('submsg').textContent=lost&&!lb.pend?'Papan skor tak dapat dihubungi, jadi skor ni tak dihantar.':'';$('subform').hidden=!!lb.name||!lb.pend;$('sub').hidden=!lb.pend&&!lost;
+  if(lb.pend){if(lb.name)send(lb.name);else $('submsg').textContent='Masuk papan skor. Semua orang boleh nampak nama ni, jadi guna nama samaran.'}}
+async function send(name){
+  if(busy||!lb.pend)return;busy=true;const p=lb.pend;$('submsg').textContent='Menghantar skor...';
+  try{const j=await call('submit',{name,score:p.s,token:p.t});lb.name=j.all.me.name;if(lb.pend===p)lb.pend=null;lbSave();$('subform').hidden=true;
+    $('submsg').textContent=lb.name+', kau '+place(j.week.me)+' minggu ini.';board()}
+  catch(e){if(['expired','too_fast','bad_token','blocked'].includes(e.code)){lb.pend=null;lbSave();$('subform').hidden=true}else if(/^name/.test(e.code||''))$('subform').hidden=false;$('submsg').textContent=say(e)}
+  busy=false}
+function board(){
+  $('tweek').setAttribute('aria-pressed',tab==='week');$('tall').setAttribute('aria-pressed',tab==='all');
+  const L=$('plist');L.textContent='';if(!data){$('mine').hidden=true;return}
+  const b=data[tab],row=(n,name,score,me)=>{const li=document.createElement('li');for(const [t,x] of[['b',n],['span',name],['i',score.toLocaleString('ms-MY')+' m']]){const e=document.createElement(t);e.textContent=x;li.append(e)}if(me)li.className='me';L.append(li)};
+  b.top.forEach((x,i)=>row(i+1,x.name,x.score,b.me&&b.me.rank===i+1));
+  if(b.me&&!(b.me.rank<=10&&b.me.rank))row(b.me.rank||'200+',b.me.name,b.me.score,true);
+  $('pmsg').textContent=b.top.length?(tab==='week'?'Papan ni bermula semula setiap Isnin.':''):'Belum ada skor. Jadi yang pertama!';
+  $('mine').hidden=!data.all.me;if(data.all.me&&document.activeElement!==$('nama2'))$('nama2').value=data.all.me.name}
+let back=null;
+async function openBoard(){back=document.activeElement;sure=false;$('forget').textContent='Padam nama dan skor aku';$('papan').hidden=false;$('pclose').focus();board();if(!data)$('pmsg').textContent='Memuatkan...';
+  try{await call('board')}catch(e){$('pmsg').textContent=say(e)}}
+function closeBoard(){$('papan').hidden=true;back&&back.focus()}
+function lbControls(){
+  $('lbmenu').onclick=$('lbover').onclick=openBoard;$('pclose').onclick=closeBoard;
+  $('tweek').onclick=()=>{tab='week';board()};$('tall').onclick=()=>{tab='all';board()};
+  $('subform').onsubmit=e=>{e.preventDefault();$('nama').blur();send($('nama').value)};
+  $('renform').onsubmit=async e=>{e.preventDefault();$('nama2').blur();try{const j=await call('rename',{name:$('nama2').value});if(j.all.me)lb.name=j.all.me.name;lbSave();$('pmsg').textContent='Nama dah ditukar.'}catch(x){$('pmsg').textContent=say(x)}};
+  $('forget').onclick=async()=>{if(!sure){sure=true;$('forget').textContent='Tekan sekali lagi untuk padam terus';return}
+    sure=false;$('forget').textContent='Padam nama dan skor aku';try{await call('forget');lb.name='';lb.pend=null;lbSave();$('nama').value='';$('pmsg').textContent='Nama dan skor kau dah dipadam dari papan skor.'}catch(x){$('pmsg').textContent=say(x)}};
+  call('board').catch(()=>{})}
 
 /* ---------- Bunyi: kompang dan loceng gaya gamelan ---------- */
 let AC,master,noiseBuf,beat=0,nextT=0;
@@ -371,7 +437,8 @@ function toMenu(){G.mode='menu';G.lane=G.x=G.y=0;G.pow=null;hero.rotation.set(0,
 function begin(fresh){
   audioOn();if(fresh){G.mode='menu';world();tint(0,1)}
   Object.assign(G,{mode:'play',start:G.W,speed:13,coins:0,chain:0,lane:0,x:0,y:0,vy:0,ground:true,slide:0,buf:0,inv:0,danger:4,pow:null,powT:0,path:0,zone:0,mile:0,swing:fresh?1:0,goose:2.6,lastP:'',hud:''});
-  G.nextRow=G.W+38;G.nextPow=G.W+110;G.nextGate=G.W+ZLEN;hero.rotation.set(0,0,0);hero.position.y=0;sfx.honk(3);toast('Lari!');ui()}
+  G.nextRow=G.W+38;G.nextPow=G.W+110;G.nextGate=G.W+ZLEN;hero.rotation.set(0,0,0);hero.position.y=0;sfx.honk(3);toast('Lari!');ui();
+  G.tok=tok;if(!tok)call('board').then(()=>{if(!G.tok)G.tok=tok}).catch(()=>{})}
 let toastT;function toast(s){$('toast').textContent=s;$('toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('toast').classList.remove('on'),1300)}
 function act(a){
   if(G.mode!=='play')return;
@@ -385,7 +452,7 @@ function stumble(o){
 function knock(o){o.t='fly';o.v=[(o.lane||0)*2+(R()-.5)*10,8+R()*4,-G.speed*1.5];puff(o.m.position.x,.8,o.m.position.z,'#fff',8)}
 function die(){G.mode='dying';G.overT=0;G.pow=null;hero.wau.visible=false;G.shake=.5;sfx.hit();sfx.honk(4);
   const d=Math.floor(G.W-G.start);G.rec=d>save.best;save.best=Math.max(save.best,d);save.bank+=G.coins;store();
-  $('otitle').textContent=G.rec?'Rekod baru!':'Kena sondol!';$('oline').textContent=pickOf(['Angsa 1, kau 0.','Selipar pun tinggal sebelah.','Jiran kata dia memang manja sebenarnya.','Seluar koyak, maruah lagi koyak.','Lain kali jangan kacau reban orang.']);$('odist').textContent=d;$('ocoin').textContent=G.coins;$('obest').textContent=save.best+' m';$('obank').textContent=save.bank;ui()}
+  $('otitle').textContent=G.rec?'Rekod baru!':'Kena sondol!';$('oline').textContent=pickOf(['Angsa 1, kau 0.','Selipar pun tinggal sebelah.','Jiran kata dia memang manja sebenarnya.','Seluar koyak, maruah lagi koyak.','Lain kali jangan kacau reban orang.']);$('odist').textContent=d;$('ocoin').textContent=G.coins;$('obest').textContent=save.best+' m';$('obank').textContent=save.bank;lbEnd(d);ui()}
 function power(k){G.pow=k;G.powT=G.powMax={teh:6,magnet:10,wau:6.5}[k];sfx.pow();$('pname').textContent={teh:'Teh tarik: kebal',magnet:'Magnet syiling',wau:'Terbang naik wau'}[k];toast({teh:'Kuasa teh tarik!',magnet:'Magnet!',wau:'Naik wau!'}[k]);
   if(k==='wau'){G.slide=0;let l=G.lane;for(let i=0;i<46;i++){if(i%9===8)l=clamp(l+(R()<.5?-1:1),-1,1);const z=-24-i*2.4;if(z>-G.speed*6)coin(l,z,5.35)}}}
 
@@ -461,7 +528,8 @@ function play(){const c=CH[shown];if(!save.own.includes(shown)){if(save.bank<c.p
 function controls(){
   $('play').onclick=play;$('prev').onclick=()=>choose(-1);$('next').onclick=()=>choose(1);$('again').onclick=()=>begin(true);$('home').onclick=$('quit').onclick=toMenu;$('resume').onclick=()=>pause(false);$('pause').onclick=()=>pause(true);$('mute').onclick=setMute;
   const K={ArrowLeft:'L',KeyA:'L',ArrowRight:'R',KeyD:'R',ArrowUp:'U',KeyW:'U',Space:'U',ArrowDown:'D',KeyS:'D'};
-  addEventListener('keydown',e=>{if(e.repeat)return;const onBtn=document.activeElement&&document.activeElement.tagName==='BUTTON';
+  lbControls();
+  addEventListener('keydown',e=>{if(!$('papan').hidden){if(e.code==='Escape')closeBoard();return}if(e.repeat||e.target.tagName==='INPUT')return;const onBtn=document.activeElement&&document.activeElement.tagName==='BUTTON';
     if(e.code==='KeyM')return setMute();if(e.code==='Escape'||e.code==='KeyP')return pause(G.mode==='play');
     if(G.mode==='menu'){if(e.code==='ArrowLeft')choose(-1);else if(e.code==='ArrowRight')choose(1);else if((e.code==='Enter'||e.code==='Space')&&!onBtn){e.preventDefault();play()}return}
     if(G.mode==='over'){if((e.code==='Enter'||e.code==='Space')&&!onBtn){e.preventDefault();begin(true)}return}
