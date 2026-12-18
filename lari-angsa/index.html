@@ -102,7 +102,8 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const KEY='lari-angsa-v1';
 let save={best:0,bank:0,own:[0],sel:0,mute:false};
 try{save=Object.assign(save,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
-const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(save));if(save.best)localStorage.setItem('lari-angsa-best',save.best)}catch(e){}};
+store();
 
 /* ---------- Bunyi: kompang dan loceng gaya gamelan ---------- */
 let AC,master,noiseBuf,beat=0,nextT=0;
